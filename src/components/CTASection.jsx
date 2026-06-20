@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import ScrollReveal from './ScrollReveal.jsx'
 
@@ -27,12 +27,12 @@ export default function CTASection({
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-slate-300">{subtitle}</p>
             <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to={primary.to} className="btn-primary w-full sm:w-auto">
+              <Link href={primary.to} className="btn-primary w-full sm:w-auto">
                 {primary.label}
                 <ArrowRight size={18} />
               </Link>
               {secondary && (
-                <Link to={secondary.to} className="btn-ghost w-full sm:w-auto">
+                <Link href={secondary.to} className="btn-ghost w-full sm:w-auto">
                   {secondary.label}
                 </Link>
               )}

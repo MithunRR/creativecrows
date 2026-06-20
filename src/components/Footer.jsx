@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { Mail, Phone, MapPin, Twitter, Linkedin, Instagram } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { company } from '../data/company.js'
@@ -52,7 +52,7 @@ export default function Footer() {
                 { to: '/contact', label: 'Contact' },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-slate-400 transition-colors hover:text-brand-300">
+                  <Link href={l.to} className="text-slate-400 transition-colors hover:text-brand-300">
                     {l.label}
                   </Link>
                 </li>
@@ -67,7 +67,7 @@ export default function Footer() {
               {services.slice(0, 6).map((s) => (
                 <li key={s.slug}>
                   <Link
-                    to="/services"
+                    href="/services"
                     className="text-slate-400 transition-colors hover:text-brand-300"
                   >
                     {s.title}

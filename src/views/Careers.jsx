@@ -1,3 +1,5 @@
+'use client'
+
 import { Briefcase, MapPin, Clock, Heart, GraduationCap, Rocket, Coffee } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'

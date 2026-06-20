@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowRight } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import ScrollReveal from '../components/ScrollReveal.jsx'

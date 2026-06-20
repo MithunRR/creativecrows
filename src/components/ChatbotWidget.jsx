@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { MessageCircle, X, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
@@ -74,7 +76,7 @@ export default function ChatbotWidget() {
             </div>
 
             <div className="border-t border-white/10 p-4">
-              <Link to="/contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full">
                 Contact the team
               </Link>
               <p className="mt-3 text-center text-xs text-slate-500">

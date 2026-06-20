@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
 import StatsCounter from '../components/StatsCounter.jsx'
@@ -59,7 +61,7 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Link to="/services" className="btn-ghost">
+            <Link href="/services" className="btn-ghost">
               Explore all services
               <ArrowRight size={18} />
             </Link>
@@ -103,7 +105,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link to="/about" className="btn-ghost mt-8">
+            <Link href="/about" className="btn-ghost mt-8">
               More about us
               <ArrowRight size={18} />
             </Link>
@@ -127,7 +129,7 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Link to="/portfolio" className="btn-ghost">
+            <Link href="/portfolio" className="btn-ghost">
               View full portfolio
               <ArrowRight size={18} />
             </Link>

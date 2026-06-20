@@ -1,5 +1,9 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { Home, ArrowLeft } from 'lucide-react'
+
+export const metadata = {
+  title: 'Page not found',
+}
 
 export default function NotFound() {
   return (
@@ -14,11 +18,11 @@ export default function NotFound() {
           The page you're looking for doesn't exist or may have been moved.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/" className="btn-primary">
+          <Link href="/" className="btn-primary">
             <Home size={18} />
             Back to home
           </Link>
-          <Link to="/contact" className="btn-ghost">
+          <Link href="/contact" className="btn-ghost">
             <ArrowLeft size={18} />
             Contact us
           </Link>

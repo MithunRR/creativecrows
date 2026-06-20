@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 // Uses the real Creative Crows logo. It's set on a clean rounded white chip so
 // the logo's charcoal wordmark stays crisp on the dark header & footer.
 export default function Logo({ className = '' }) {
   return (
     <Link
-      to="/"
+      href="/"
       className={`group inline-flex items-center ${className}`}
       aria-label="Creative Crows Technologies — home"
     >

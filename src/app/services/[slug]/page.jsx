@@ -1,21 +1,37 @@
-import { useParams, Navigate, Link } from 'react-router-dom'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { Check, ArrowRight } from 'lucide-react'
-import PageHeader from '../components/PageHeader.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
-import CTASection from '../components/CTASection.jsx'
-import Icon from '../components/Icon.jsx'
-import { services, getService } from '../data/services.js'
+import PageHeader from '../../../components/PageHeader.jsx'
+import SectionHeading from '../../../components/SectionHeading.jsx'
+import ScrollReveal from '../../../components/ScrollReveal.jsx'
+import CTASection from '../../../components/CTASection.jsx'
+import Icon from '../../../components/Icon.jsx'
+import { services, getService } from '../../../data/services.js'
 
-export default function ServiceDetail() {
-  const { slug } = useParams()
+// Pre-render a static page for every service at build time (SSG).
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }))
+}
+
+export function generateMetadata({ params }) {
+  const service = getService(params.slug)
+  if (!service) return { title: 'Service not found' }
+  return {
+    title: service.title,
+    description: service.short,
+    alternates: { canonical: `/services/${service.slug}` },
+  }
+}
+
+export default function ServiceDetailPage({ params }) {
+  const { slug } = params
   const service = getService(slug)
 
-  if (!service) return <Navigate to="/services" replace />
+  if (!service) notFound()
 
   const related = services.filter((s) => s.slug !== slug && s.category === service.category).slice(0, 3)
   const fallback = services.filter((s) => s.slug !== slug).slice(0, 3)
-  const others = (related.length ? related : fallback)
+  const others = related.length ? related : fallback
 
   return (
     <>
@@ -32,7 +48,7 @@ export default function ServiceDetail() {
               {service.title} that delivers
             </h2>
             <p className="mt-4 leading-relaxed text-slate-400">{service.description}</p>
-            <Link to="/contact" className="btn-primary mt-8">
+            <Link href="/contact" className="btn-primary mt-8">
               Discuss your project
               <ArrowRight size={18} />
             </Link>
@@ -82,7 +98,7 @@ export default function ServiceDetail() {
             {others.map((s, i) => (
               <ScrollReveal key={s.slug} delay={i * 0.08}>
                 <Link
-                  to={`/services/${s.slug}`}
+                  href={`/services/${s.slug}`}
                   className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-night-850/70 p-6 transition-all duration-300 hover:border-brand-500/40 hover:shadow-card-hover"
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-300 ring-1 ring-inset ring-brand-500/20 transition-colors group-hover:bg-brand-gradient group-hover:text-white">

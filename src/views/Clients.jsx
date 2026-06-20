@@ -1,3 +1,5 @@
+'use client'
+
 import PageHeader from '../components/PageHeader.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ScrollReveal from '../components/ScrollReveal.jsx'

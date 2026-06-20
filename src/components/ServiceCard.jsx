@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import Icon from './Icon.jsx'
@@ -7,7 +9,7 @@ export default function ServiceCard({ service, showFeatures = false }) {
   return (
     <motion.div whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className="h-full">
       <Link
-        to={`/services/${service.slug}`}
+        href={`/services/${service.slug}`}
         className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-night-850/70 p-6 shadow-card backdrop-blur-sm transition-all duration-300 hover:border-brand-500/40 hover:shadow-card-hover sm:p-7"
       >
         {/* Top accent bar reveals on hover */}

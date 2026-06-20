@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, Sparkles, Star, Cloud } from 'lucide-react'
 import { company } from '../data/company.js'
@@ -69,11 +71,11 @@ export default function Hero() {
             animate="show"
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <Link to="/contact" className="btn-primary w-full sm:w-auto">
+            <Link href="/contact" className="btn-primary w-full sm:w-auto">
               Start your project
               <ArrowRight size={18} />
             </Link>
-            <Link to="/portfolio" className="btn-ghost w-full sm:w-auto">
+            <Link href="/portfolio" className="btn-ghost w-full sm:w-auto">
               View our work
             </Link>
           </motion.div>

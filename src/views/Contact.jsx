@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'

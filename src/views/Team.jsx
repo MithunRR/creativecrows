@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'framer-motion'
 import PageHeader from '../components/PageHeader.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'

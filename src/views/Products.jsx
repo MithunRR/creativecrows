@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { Check, ArrowRight, Rocket, SlidersHorizontal, LifeBuoy } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
@@ -68,7 +70,7 @@ export default function Products() {
                       {p.title}
                     </h2>
                     <p className="mt-4 leading-relaxed text-slate-400">{p.description}</p>
-                    <Link to={`/services/${p.slug}`} className="btn-primary mt-7">
+                    <Link href={`/services/${p.slug}`} className="btn-primary mt-7">
                       Learn more
                       <ArrowRight size={18} />
                     </Link>

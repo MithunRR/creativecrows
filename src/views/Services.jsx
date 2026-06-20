@@ -1,3 +1,5 @@
+'use client'
+
 import ServiceCard from '../components/ServiceCard.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ScrollReveal from '../components/ScrollReveal.jsx'

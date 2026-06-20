@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'framer-motion'
 
 // Lightweight scroll-reveal wrapper. Fades + slides children into view once.

@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { ArrowRight, Target, Eye, Heart, Award, MapPin } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
@@ -58,11 +60,11 @@ export default function About() {
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary">
+              <Link href="/contact" className="btn-primary">
                 Work with us
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/about/team" className="btn-ghost">
+              <Link href="/about/team" className="btn-ghost">
                 Meet the team
               </Link>
             </div>

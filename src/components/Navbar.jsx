@@ -1,5 +1,8 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Logo from './Logo.jsx'
@@ -11,6 +14,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [mobileSub, setMobileSub] = useState(null)
+  const pathname = usePathname()
+
+  // Mirrors react-router's NavLink active logic (with `end` for the home link).
+  const isActive = (to, end) =>
+    end ? pathname === to : pathname === to || pathname.startsWith(to + '/')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -25,6 +33,11 @@ export default function Navbar() {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   return (
     <header
@@ -44,18 +57,15 @@ export default function Navbar() {
           {mainNav.map((item) =>
             item.children ? (
               <li key={item.label} className="group relative">
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'text-white' : 'text-slate-300 hover:text-white'
-                    }`
-                  }
+                <Link
+                  href={item.to}
+                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                    isActive(item.to, item.to === '/') ? 'text-white' : 'text-slate-300 hover:text-white'
+                  }`}
                 >
                   {item.label}
                   <ChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180" />
-                </NavLink>
+                </Link>
 
                 {/* Dropdown / Mega panel */}
                 <div
@@ -69,7 +79,7 @@ export default function Navbar() {
                         {item.children.map((c) => (
                           <Link
                             key={c.to}
-                            to={c.to}
+                            href={c.to}
                             className="group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-white/5"
                           >
                             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-500/10 text-brand-300 ring-1 ring-inset ring-brand-500/20 transition-colors group-hover/item:bg-brand-gradient group-hover/item:text-white">
@@ -83,7 +93,7 @@ export default function Navbar() {
                         ))}
                       </div>
                       <Link
-                        to={item.to}
+                        href={item.to}
                         className="mt-1 flex items-center justify-center gap-1.5 rounded-xl bg-white/5 py-2.5 text-sm font-semibold text-brand-300 transition-colors hover:bg-white/10"
                       >
                         View all services <ArrowRight size={15} />
@@ -94,7 +104,7 @@ export default function Navbar() {
                       {item.children.map((c) => (
                         <Link
                           key={c.to}
-                          to={c.to}
+                          href={c.to}
                           className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
                         >
                           {c.label}
@@ -106,24 +116,21 @@ export default function Navbar() {
               </li>
             ) : (
               <li key={item.label}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'text-white' : 'text-slate-300 hover:text-white'
-                    }`
-                  }
+                <Link
+                  href={item.to}
+                  className={`block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                    isActive(item.to, item.to === '/') ? 'text-white' : 'text-slate-300 hover:text-white'
+                  }`}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
               </li>
             ),
           )}
         </ul>
 
         <div className="hidden xl:block">
-          <Link to="/seo-audit" className="btn-primary">
+          <Link href="/seo-audit" className="btn-primary">
             Free SEO Audit
           </Link>
         </div>
@@ -180,7 +187,7 @@ export default function Navbar() {
                               {item.children.map((c) => (
                                 <Link
                                   key={c.to}
-                                  to={c.to}
+                                  href={c.to}
                                   onClick={() => setOpen(false)}
                                   className="rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
                                 >
@@ -193,23 +200,22 @@ export default function Navbar() {
                       </AnimatePresence>
                     </>
                   ) : (
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
+                    <Link
+                      href={item.to}
                       onClick={() => setOpen(false)}
-                      className={({ isActive }) =>
-                        `block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                          isActive ? 'bg-white/10 text-white' : 'text-slate-200 hover:bg-white/5 hover:text-white'
-                        }`
-                      }
+                      className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        isActive(item.to, item.to === '/')
+                          ? 'bg-white/10 text-white'
+                          : 'text-slate-200 hover:bg-white/5 hover:text-white'
+                      }`}
                     >
                       {item.label}
-                    </NavLink>
+                    </Link>
                   )}
                 </li>
               ))}
               <li className="pt-2">
-                <Link to="/seo-audit" onClick={() => setOpen(false)} className="btn-primary w-full">
+                <Link href="/seo-audit" onClick={() => setOpen(false)} className="btn-primary w-full">
                   Free SEO Audit
                 </Link>
               </li>
